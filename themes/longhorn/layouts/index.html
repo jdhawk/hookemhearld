@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div class="hero">
+    <div class="container">
+        <h1>{{ .Site.Title }}</h1>
+        <p>Your premier source for college football news with a Longhorn perspective</p>
+    </div>
+</div>
+
+<div class="container">
+    <section class="latest-articles">
+        <h2 style="color: var(--burnt-orange); margin-bottom: 2rem; font-size: 2rem;">Latest Articles</h2>
+        
+        {{ if .Site.RegularPages }}
+        <div class="articles-grid">
+            {{ range first 6 (where .Site.RegularPages "Type" "posts") }}
+            <article class="article-card">
+                <div class="article-meta">
+                    <span class="article-category">{{ with .Params.categories }}{{ index . 0 }}{{ else }}News{{ end }}</span>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                </div>
+                
+                <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                
+                <div class="article-excerpt">
+                    {{ if .Description }}
+                        {{ .Description }}
+                    {{ else }}
+                        {{ .Summary | truncate 150 }}
+                    {{ end }}
+                </div>
+                
+                <a href="{{ .Permalink }}" class="read-more">Read More →</a>
+            </article>
+            {{ end }}
+        </div>
+        {{ else }}
+        <div class="no-articles">
+            <p>No articles published yet. Check back soon for the latest Longhorn-centered college football coverage!</p>
+        </div>
+        {{ end }}
+        
+        {{ if gt (len (where .Site.RegularPages "Type" "posts")) 6 }}
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/posts/" class="read-more" style="font-size: 1.1rem;">View All Articles →</a>
+        </div>
+        {{ end }}
+    </section>
+</div>
+{{ end }}

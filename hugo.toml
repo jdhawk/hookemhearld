@@ -1,0 +1,53 @@
+baseURL = "https://hookemherald.com"
+languageCode = "en-us"
+title = "Hookem Herald"
+theme = "longhorn"
+
+[params]
+  description = "The official parody college football site supporting the Texas Longhorns"
+  author = "Hookem Herald Editorial Team"
+  logo = "/images/logo.png"
+  
+  # UT Austin official colors
+  primaryColor = "#BF5700"    # Burnt Orange
+  secondaryColor = "#333F48"  # Charcoal
+  accentColor = "#D6D2C4"     # Silver/Cream
+  
+  # Social and RSS
+  rss = true
+  
+  # SEO
+  enableRobotsTXT = true
+  
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  team = "teams"
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Articles"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "Teams"
+    url = "/teams/"
+    weight = 3
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  section = ["HTML", "RSS"]

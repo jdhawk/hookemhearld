@@ -1,0 +1,54 @@
+{{ define "main" }}
+<div class="container">
+    <article>
+        <header class="article-header">
+            <h1 class="article-title">{{ .Title }}</h1>
+            
+            <div class="article-meta">
+                <span class="article-category">{{ with .Params.categories }}{{ index . 0 }}{{ else }}News{{ end }}</span>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                {{ if .Params.author }}
+                <span>by {{ .Params.author }}</span>
+                {{ end }}
+            </div>
+            
+            {{ if .Params.tags }}
+            <div class="article-tags" style="margin-top: 1rem;">
+                {{ range .Params.tags }}
+                <span style="background: var(--silver); color: var(--charcoal); padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">{{ . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+        </header>
+        
+        <div class="article-content">
+            {{ .Content }}
+        </div>
+        
+        {{ if .Params.original_source }}
+        <div style="margin-top: 3rem; padding: 1.5rem; background: var(--light-gray); border-left: 4px solid var(--burnt-orange); border-radius: 4px;">
+            <p style="margin: 0; font-style: italic; color: #666;">
+                <strong>Editor's Note:</strong> This article is a parody inspired by content from {{ .Params.original_source }}. 
+                All opinions are satirical and represent our Longhorn perspective.
+            </p>
+        </div>
+        {{ end }}
+    </article>
+    
+    <nav style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--silver);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/posts/" style="color: var(--burnt-orange); text-decoration: none; font-weight: 500;">&larr; Back to Articles</a>
+            
+            <div style="display: flex; gap: 1rem;">
+                {{ with .PrevInSection }}
+                <a href="{{ .Permalink }}" style="color: var(--burnt-orange); text-decoration: none;">&larr; {{ .Title | truncate 30 }}</a>
+                {{ end }}
+                
+                {{ with .NextInSection }}
+                <a href="{{ .Permalink }}" style="color: var(--burnt-orange); text-decoration: none;">{{ .Title | truncate 30 }} &rarr;</a>
+                {{ end }}
+            </div>
+        </div>
+    </nav>
+</div>
+{{ end }}

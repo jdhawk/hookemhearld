@@ -1,0 +1,8 @@
+name = "Longhorn"
+description = "A custom theme for Hookem Herald featuring UT Austin colors"
+license = "MIT"
+min_version = "0.74.0"
+
+[author]
+  name = "Hookem Herald"
+  homepage = "https://hookemherald.com"

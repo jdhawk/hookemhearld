@@ -1,0 +1,48 @@
+{{ define "main" }}
+<div class="container">
+    <header style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="color: var(--burnt-orange); font-size: 2.5rem; margin-bottom: 1rem;">{{ .Title }}</h1>
+        {{ if .Description }}
+        <p style="font-size: 1.1rem; color: #666;">{{ .Description }}</p>
+        {{ end }}
+    </header>
+    
+    {{ if .Pages }}
+    <div class="articles-grid">
+        {{ range .Pages }}
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-category">{{ with .Params.categories }}{{ index . 0 }}{{ else }}News{{ end }}</span>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            </div>
+            
+            <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+            
+            <div class="article-excerpt">
+                {{ if .Description }}
+                    {{ .Description }}
+                {{ else }}
+                    {{ .Summary | truncate 150 }}
+                {{ end }}
+            </div>
+            
+            {{ if .Params.tags }}
+            <div style="margin-bottom: 1rem;">
+                {{ range first 3 .Params.tags }}
+                <span style="background: var(--silver); color: var(--charcoal); padding: 0.2rem 0.4rem; border-radius: 10px; font-size: 0.7rem; margin-right: 0.3rem;">{{ . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+            
+            <a href="{{ .Permalink }}" class="read-more">Read More →</a>
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <div style="text-align: center; padding: 3rem 0;">
+        <p style="font-size: 1.1rem; color: #666;">No articles found in this section yet.</p>
+        <a href="/" style="color: var(--burnt-orange); text-decoration: none; font-weight: 500;">← Back to Home</a>
+    </div>
+    {{ end }}
+</div>
+{{ end }}
